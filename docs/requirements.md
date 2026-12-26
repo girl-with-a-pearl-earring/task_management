@@ -23,7 +23,7 @@
 | [機能要件](functional-requirements.md) | ユースケース・機能一覧・カードの項目 |
 | [画面設計](screen-design.md) | 画面一覧・画面遷移図・ワイヤーフレーム |
 | [データ設計](database-design.md) | ER図・テーブルの考え方 |
-| [技術選定](tech-stack.md) | 技術スタック候補・制約 |
+| [技術選定](tech-stack.md) | 技術スタック・制約 |
 
 ## 非機能要件
 
