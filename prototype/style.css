@@ -1,0 +1,127 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 1280px;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Meiryo", sans-serif;
+  background: #f4f5f7;
+  color: #222;
+}
+
+/* ヘッダー */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+.header h1 { margin: 0; font-size: 20px; }
+#search {
+  flex: 1;
+  max-width: 400px;
+  margin-left: auto;
+  padding: 8px 10px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* ボタン */
+.btn {
+  padding: 8px 14px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(0.95); }
+.btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+.btn-danger  { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+/* ボード */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 24px;
+  align-items: start;
+}
+.list {
+  background: #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+}
+.list h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+.list .count { color: #666; font-weight: normal; }
+.cards {
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+.cards.drag-over { background: #d1d5db; }
+.empty { color: #888; font-size: 13px; text-align: center; padding: 20px 0; }
+
+/* カード */
+.card {
+  background: #fff;
+  border-radius: 6px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  cursor: grab;
+  border-left: 5px solid #999;
+}
+.card:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+.card.dragging { opacity: 0.4; }
+.card-title { font-weight: bold; margin-bottom: 6px; word-break: break-all; }
+.card-meta { display: flex; gap: 8px; font-size: 12px; align-items: center; }
+
+/* 優先度：色＋文字で表示（N-6） */
+.priority { padding: 1px 8px; border-radius: 10px; font-weight: bold; }
+.card.p-high { border-left-color: #dc2626; }
+.card.p-mid  { border-left-color: #f59e0b; }
+.card.p-low  { border-left-color: #10b981; }
+.priority.p-high { background: #fee2e2; color: #991b1b; }
+.priority.p-mid  { background: #fef3c7; color: #92400e; }
+.priority.p-low  { background: #d1fae5; color: #065f46; }
+.due { color: #555; }
+
+/* ダイアログ（S-2, S-3） */
+.dialog {
+  width: 480px;
+  border: none;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.dialog-small { width: 400px; }
+.dialog::backdrop { background: rgba(0,0,0,0.4); }
+.dialog h2 { margin: 0 0 16px; font-size: 18px; }
+.dialog label { display: block; margin-bottom: 12px; font-size: 14px; }
+.dialog input[type="text"],
+.dialog input[type="date"],
+.dialog textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font: inherit;
+}
+.dialog fieldset { border: none; padding: 0; margin: 0 0 12px; font-size: 14px; }
+.dialog legend { padding: 0; margin-bottom: 4px; }
+.dialog label.inline { display: inline-block; margin-right: 16px; }
+.dialog-actions { display: flex; gap: 8px; margin-top: 20px; }
+.spacer { flex: 1; }
+.note { color: #666; font-size: 13px; }
