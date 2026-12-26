@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>タスク管理アプリ（プロトタイプ）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- S-1 ボード画面 -->
+  <header class="header">
+    <h1>タスク管理アプリ</h1>
+    <input type="search" id="search" placeholder="タイトル・説明文で検索">
+    <button type="button" id="add-button" class="btn btn-primary">＋ カードを追加</button>
+  </header>
+
+  <main id="board" class="board"></main>
+
+  <!-- S-2 カード入力画面 -->
+  <dialog id="card-dialog" class="dialog">
+    <form id="card-form" method="dialog">
+      <h2 id="card-dialog-title">カードの追加</h2>
+      <label>タイトル（必須）
+        <input type="text" name="title" required maxlength="100">
+      </label>
+      <label>説明文
+        <textarea name="description" rows="4"></textarea>
+      </label>
+      <fieldset>
+        <legend>優先度（必須）</legend>
+        <label class="inline"><input type="radio" name="priority" value="高"> 高</label>
+        <label class="inline"><input type="radio" name="priority" value="中" checked> 中</label>
+        <label class="inline"><input type="radio" name="priority" value="低"> 低</label>
+      </fieldset>
+      <label>期限
+        <input type="date" name="due_date">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="delete-button" class="btn btn-danger">削除</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancel-button" class="btn">キャンセル</button>
+        <button type="submit" class="btn btn-primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- S-3 削除確認画面 -->
+  <dialog id="confirm-dialog" class="dialog dialog-small">
+    <p id="confirm-message"></p>
+    <p class="note">削除すると元に戻せません。</p>
+    <div class="dialog-actions">
+      <span class="spacer"></span>
+      <button type="button" id="confirm-no" class="btn">やめる</button>
+      <button type="button" id="confirm-yes" class="btn btn-danger">削除する</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
