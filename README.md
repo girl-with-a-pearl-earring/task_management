@@ -12,4 +12,4 @@
 | [functional-requirements.md](docs/functional-requirements.md) | ユースケース・機能一覧・カードの項目 |
 | [screen-design.md](docs/screen-design.md) | 画面一覧・画面遷移図・ワイヤーフレーム |
 | [database-design.md](docs/database-design.md) | ER図・テーブルの考え方 |
-| [tech-stack.md](docs/tech-stack.md) | 技術スタック候補・制約 |
+| [tech-stack.md](docs/tech-stack.md) | 技術スタック・制約 |
